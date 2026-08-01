@@ -28,9 +28,8 @@ function Checkout() {
     setLoading(true);
 
     try {
-      // PayPack Payment
       const paymentResponse = await fetch(
-        "http://localhost:5000/paypack/cashin",
+        "http://localhost:5000/api/paypack/cashin",
         {
           method: "POST",
           headers: {
@@ -53,7 +52,6 @@ function Checkout() {
 
       alert("📲 Reba telefoni yawe wemere kwishyura.");
 
-      // Logged User
       const {
         data: { user },
       } = await supabase.auth.getUser();
@@ -64,7 +62,6 @@ function Checkout() {
         return;
       }
 
-      // Save Order
       const { data: order, error: orderError } = await supabase
         .from("orders")
         .insert([
@@ -89,7 +86,6 @@ function Checkout() {
         return;
       }
 
-      // Save Order Items
       const orderItems = cartItems.map((item) => ({
         order_id: order.id,
         product_id: item.id,
@@ -122,8 +118,7 @@ function Checkout() {
 
     setLoading(false);
   };
-
-  return (
+    return (
     <div
       style={{
         maxWidth: "800px",
@@ -213,8 +208,9 @@ function Checkout() {
             padding: "15px",
             border: "none",
             borderRadius: "8px",
-            cursor: "pointer",
+            cursor: loading ? "not-allowed" : "pointer",
             fontSize: "18px",
+            opacity: loading ? 0.7 : 1,
           }}
         >
           {loading ? "Processing..." : "💳 Pay with Mobile Money"}

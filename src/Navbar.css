@@ -1,0 +1,104 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f8fafc;
+}
+
+/* NAVBAR */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 15px 35px;
+
+  background: #0f172a;
+
+  box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.logo {
+  text-decoration: none;
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  margin-right: 20px;
+}
+
+.logo span {
+  color: #3b82f6;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: .3s;
+}
+
+.navbar a:hover {
+  color: #60a5fa;
+}
+
+.search-box {
+  flex: 1;
+  max-width: 420px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 12px;
+
+  outline: none;
+
+  font-size: 15px;
+}
+
+.user-email {
+  color: white;
+  margin-left: auto;
+  font-size: 14px;
+}
+
+.logout-btn {
+  padding: 10px 18px;
+
+  background: #ef4444;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+@media (max-width:900px){
+
+  .navbar{
+    flex-wrap:wrap;
+    padding:15px;
+  }
+
+  .search-box{
+    order:3;
+    width:100%;
+    max-width:100%;
+  }
+
+}

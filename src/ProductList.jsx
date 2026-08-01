@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { supabase } from "./supabase";
+
+import SearchBar from "./components/SearchBar";
+import CategoryFilter from "./components/CategoryFilter";
+import ProductCard from "./components/ProductCard";
 
 function ProductList() {
   const [products, setProducts] = useState([]);
@@ -60,119 +63,91 @@ function ProductList() {
       (a, b) => Number(b.price) - Number(a.price)
     );
   }
+    return (
+    <div className="max-w-7xl mx-auto px-6 py-8">
 
-  return (
-    <div className="max-w-7xl mx-auto p-6">
+      <div className="mb-10 text-center">
+        <h1 className="text-4xl font-extrabold text-gray-800">
+          🛍️ Browse Products
+        </h1>
 
-      <h1 className="text-4xl font-bold text-center mb-8">
-        🛍️ Ibicuruzwa Byose
-      </h1>
+        <p className="mt-3 text-gray-500">
+          Find the best products from trusted sellers across Rwanda.
+        </p>
+      </div>
 
-      <div className="grid md:grid-cols-3 gap-4 mb-6">
+      <div className="grid gap-4 md:grid-cols-3 mb-8">
 
-        <input
-          type="text"
-          placeholder="🔍 Shaka igicuruzwa..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="border rounded-lg p-3"
+        <SearchBar
+          search={search}
+          setSearch={setSearch}
         />
 
-        <select
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          className="border rounded-lg p-3"
-        >
-          {categories.map((cat) => (
-            <option key={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
+        <CategoryFilter
+          categories={categories}
+          selectedCategory={selectedCategory}
+          setSelectedCategory={setSelectedCategory}
+        />
 
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="border rounded-lg p-3"
+          className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none"
         >
           <option value="newest">
-            Newest
+            🆕 Newest
           </option>
 
           <option value="low">
-            Price: Low → High
+            💰 Price: Low → High
           </option>
 
           <option value="high">
-            Price: High → Low
+            💎 Price: High → Low
           </option>
-
         </select>
 
       </div>
 
-      <p className="mb-6 text-gray-600">
-        Habonetse ibicuruzwa:
-        <strong> {filteredProducts.length}</strong>
-      </p>
+      <div className="flex justify-between items-center mb-8">
 
-      {filteredProducts.length === 0 ? (
-        <div className="text-center py-20">
-          <h2 className="text-2xl font-bold">
-            Nta gicuruzwa kibonetse.
+        <h2 className="text-xl font-bold text-gray-700">
+          Products Found
+        </h2>
+
+        <span className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold">
+          {filteredProducts.length} Products
+        </span>
+
+      </div>
+            {filteredProducts.length === 0 ? (
+
+        <div className="bg-white rounded-2xl shadow p-16 text-center">
+
+          <div className="text-7xl mb-6">
+            📦
+          </div>
+
+          <h2 className="text-3xl font-bold text-gray-700">
+            No Products Found
           </h2>
+
+          <p className="mt-4 text-gray-500">
+            Try another search or choose a different category.
+          </p>
+
         </div>
+
       ) : (
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
           {filteredProducts.map((product) => (
 
-            <div
+            <ProductCard
               key={product.id}
-              className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition"
-            >
-
-              <img
-                src={
-                  product.image_url ||
-                  "https://via.placeholder.com/400x300?text=No+Image"
-                }
-                alt={product.name}
-                className="w-full h-60 object-cover"
-              />
-
-              <div className="p-4">
-
-                <span className="text-blue-600 text-sm font-semibold">
-                  {product.category}
-                </span>
-
-                <h2 className="text-xl font-bold mt-2">
-                  {product.name}
-                </h2>
-
-                <p className="text-green-600 text-2xl font-bold mt-2">
-                  {Number(product.price).toLocaleString()} RWF
-                </p>
-
-                <p className="text-gray-600 mt-3 line-clamp-2">
-                  {product.description}
-                </p>
-
-                <Link to={`/product/${product.id}`}>
-
-                  <button className="mt-5 w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
-
-                    👁 Reba byinshi
-
-                  </button>
-
-                </Link>
-
-              </div>
-
-            </div>
+              product={product}
+            />
 
           ))}
 
