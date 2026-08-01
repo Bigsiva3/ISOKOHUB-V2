@@ -29,7 +29,7 @@ function Checkout() {
 
     try {
       const paymentResponse = await fetch(
-        "http://localhost:5000/api/paypack/cashin",
+        "https://isokohub-api.onrender.com/api/paypack/cashin",
         {
           method: "POST",
           headers: {
