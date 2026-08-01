@@ -54,9 +54,11 @@ app.get("/api/paypack/token", async (req, res) => {
 // ======================================
 
 app.post("/api/paypack/cashin", async (req, res) => {
+  console.log("BODY RECEIVED:", req.body);
   try {
     const { phone, amount } = req.body;
-
+    console.log("PHONE:", phone);
+console.log("AMOUNT:", amount);
     if (!phone || !amount) {
       return res.status(400).json({
         success: false,
